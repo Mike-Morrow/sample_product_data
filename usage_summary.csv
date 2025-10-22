@@ -28,3 +28,11 @@ CUST003,Joe's Supply Co,F010,Webhooks,4,110,1,2024-10-16,Active
 CUST003,Joe's Supply Co,F011,Third-party Integrations,2,105,1,2024-10-13,Active
 CUST003,Joe's Supply Co,F019,Scheduled Reports,2,45,1,2024-10-12,Active
 CUST003,Joe's Supply Co,F020,Data Backup,3,35,1,2024-10-15,Active
+CUST001,Acme Co,F021,AI Assistant,2,35,2,2024-10-19,Active
+CUST001,Acme Co,F022,Predictive Analytics,3,225,2,2024-10-20,Active
+CUST001,Acme Co,F024,AI-powered Search,2,27,2,2024-10-20,Active
+CUST001,Acme Co,F026,Sentiment Analysis,2,75,2,2024-10-21,Active
+CUST002,Mike's Crab Shack,F021,AI Assistant,3,32,3,2024-10-20,Active
+CUST002,Mike's Crab Shack,F024,AI-powered Search,2,18,1,2024-10-21,Active
+CUST003,Joe's Supply Co,F023,Smart Recommendations,3,60,2,2024-10-20,Active
+CUST003,Joe's Supply Co,F025,Automated Insights,3,70,2,2024-10-20,Active

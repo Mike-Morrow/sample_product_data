@@ -20,6 +20,7 @@ class UsageAnalyzer:
         self.features = pd.read_csv(f"{data_dir}/features.csv")
         self.events = pd.read_csv(f"{data_dir}/usage_events.csv")
         self.summary = pd.read_csv(f"{data_dir}/usage_summary.csv")
+        self.flattened = pd.read_csv(f"{data_dir}/flattened_usage_data.csv")
 
         # Convert timestamp to datetime
         self.events['timestamp'] = pd.to_datetime(self.events['timestamp'])
@@ -177,6 +178,146 @@ class UsageAnalyzer:
 
         return unused[['feature_name', 'category', 'description']]
 
+    def get_ai_feature_adoption(self) -> pd.DataFrame:
+        """
+        Get AI feature adoption metrics across all customers.
+
+        Returns:
+            DataFrame with AI feature usage by customer
+        """
+        ai_features = self.flattened[self.flattened['feature_category'] == 'AI'].copy()
+
+        summary = ai_features.groupby(['customer_name', 'plan_tier']).agg({
+            'feature_name': 'count',
+            'total_events': 'sum',
+            'total_usage_minutes': 'sum',
+            'unique_users': 'sum'
+        }).rename(columns={
+            'feature_name': 'ai_features_used',
+            'total_events': 'total_ai_events',
+            'total_usage_minutes': 'total_ai_minutes',
+            'unique_users': 'total_ai_users'
+        })
+
+        return summary.sort_values('total_ai_events', ascending=False)
+
+    def get_ai_features_by_customer(self, customer_name: str) -> pd.DataFrame:
+        """
+        Get AI feature usage for a specific customer.
+
+        Args:
+            customer_name: Name of the customer
+
+        Returns:
+            DataFrame with AI features used by the customer
+        """
+        ai_data = self.flattened[
+            (self.flattened['customer_name'] == customer_name) &
+            (self.flattened['feature_category'] == 'AI')
+        ].copy()
+
+        return ai_data[[
+            'feature_name', 'feature_description', 'total_events',
+            'total_usage_minutes', 'unique_users', 'last_used_date', 'adoption_status'
+        ]].sort_values('total_events', ascending=False)
+
+    def compare_ai_vs_traditional_features(self) -> pd.DataFrame:
+        """
+        Compare AI feature usage vs traditional features across all customers.
+
+        Returns:
+            DataFrame comparing AI vs non-AI feature adoption
+        """
+        self.flattened['is_ai'] = self.flattened['feature_category'] == 'AI'
+
+        comparison = self.flattened.groupby(['customer_name', 'is_ai']).agg({
+            'feature_name': 'count',
+            'total_events': 'sum',
+            'total_usage_minutes': 'sum'
+        }).rename(columns={
+            'feature_name': 'features_count',
+            'total_events': 'events',
+            'total_usage_minutes': 'minutes'
+        })
+
+        comparison = comparison.unstack(fill_value=0)
+        comparison.columns = [f'{col[0]}_{("ai" if col[1] else "traditional")}'
+                             for col in comparison.columns]
+
+        return comparison
+
+    def get_ai_feature_timeline(self, customer_name: Optional[str] = None) -> pd.DataFrame:
+        """
+        Get timeline of AI feature usage events.
+
+        Args:
+            customer_name: Optional customer name to filter by
+
+        Returns:
+            DataFrame with AI feature usage timeline
+        """
+        # Filter for AI features
+        ai_feature_ids = self.features[self.features['category'] == 'AI']['feature_id'].tolist()
+        ai_events = self.events[self.events['feature_id'].isin(ai_feature_ids)].copy()
+
+        if customer_name:
+            customer_id = self.customers[self.customers['customer_name'] == customer_name]['customer_id'].iloc[0]
+            ai_events = ai_events[ai_events['customer_id'] == customer_id]
+
+        # Merge with customer and feature names
+        ai_events = ai_events.merge(
+            self.customers[['customer_id', 'customer_name']], on='customer_id'
+        ).merge(
+            self.features[['feature_id', 'feature_name']], on='feature_id'
+        )
+
+        return ai_events[['timestamp', 'customer_name', 'feature_name', 'user_email',
+                         'session_duration_minutes', 'action_type']].sort_values('timestamp')
+
+    def get_ai_adoption_report(self) -> str:
+        """
+        Generate a comprehensive AI adoption report.
+
+        Returns:
+            Formatted text report on AI feature adoption
+        """
+        ai_adoption = self.get_ai_feature_adoption()
+        total_ai_features = len(self.features[self.features['category'] == 'AI'])
+
+        report = f"""
+========================================
+AI FEATURE ADOPTION REPORT
+========================================
+
+Total AI Features Available: {total_ai_features}
+
+AI Adoption by Customer:
+{ai_adoption.to_string()}
+
+Detailed AI Feature Usage:
+"""
+
+        for customer in self.customers['customer_name']:
+            customer_ai = self.get_ai_features_by_customer(customer)
+            if len(customer_ai) > 0:
+                report += f"\n{customer}:"
+                report += f"\n  - AI Features Used: {len(customer_ai)}"
+                report += f"\n  - Total AI Events: {customer_ai['total_events'].sum()}"
+                report += f"\n  - Total AI Minutes: {customer_ai['total_usage_minutes'].sum()}"
+                report += f"\n  - Features: {', '.join(customer_ai['feature_name'].tolist())}\n"
+            else:
+                report += f"\n{customer}: No AI features used yet\n"
+
+        # Get recent AI activity
+        recent_ai = self.get_ai_feature_timeline()
+        if len(recent_ai) > 0:
+            report += f"\nMost Recent AI Activity:\n"
+            report += recent_ai.tail(5).to_string()
+
+        report += "\n\n========================================\n"
+
+        return report
+
     def generate_customer_report(self, customer_name: str) -> str:
         """
         Generate a comprehensive usage report for a customer.
@@ -255,6 +396,22 @@ def main():
 
     # Generate detailed report for one customer
     print("\n" + analyzer.generate_customer_report("Acme Co"))
+
+    # AI Feature Analysis
+    print(f"\n\n{'='*60}")
+    print("AI FEATURE ADOPTION ANALYSIS")
+    print(f"{'='*60}")
+    ai_adoption = analyzer.get_ai_feature_adoption()
+    print(ai_adoption)
+
+    print(f"\n\n{'='*60}")
+    print("AI VS TRADITIONAL FEATURES COMPARISON")
+    print(f"{'='*60}")
+    ai_comparison = analyzer.compare_ai_vs_traditional_features()
+    print(ai_comparison)
+
+    # Generate AI adoption report
+    print("\n" + analyzer.get_ai_adoption_report())
 
 
 if __name__ == "__main__":

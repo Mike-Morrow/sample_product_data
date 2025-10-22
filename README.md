@@ -44,6 +44,7 @@ Catalog of all product features available.
 - Collaboration: Team features, commenting
 - Automation: Scheduled reports, automated processes
 - Operations: Backup, recovery
+- **AI: AI Assistant, Predictive Analytics, Smart Recommendations, AI-powered Search, Automated Insights, Sentiment Analysis**
 
 ### 3. usage_events.csv
 Detailed log of every feature usage event.
@@ -57,7 +58,7 @@ Detailed log of every feature usage event.
 - `session_duration_minutes`: How long the session lasted
 - `action_type`: Type of action (view, create, configure, etc.)
 
-**Contains 100 events** spanning October 1-16, 2024
+**Contains 120 events** spanning October 1-21, 2024 (including AI feature usage)
 
 ### 4. usage_summary.csv
 Aggregated view of feature usage by customer.
@@ -70,6 +71,20 @@ Aggregated view of feature usage by customer.
 - `unique_users`: Number of different users who used the feature
 - `last_used_date`: Most recent usage date
 - `adoption_status`: Active, Moderate, or Low adoption
+
+### 5. flattened_usage_data.csv
+**NEW!** A fully denormalized table combining customer, feature, and usage data in one file for simplified querying.
+
+**Fields:**
+All fields from customers, features, and usage_summary combined:
+- Customer info: `customer_id`, `customer_name`, `industry`, `plan_tier`, `signup_date`, `monthly_active_users`, `contract_value`
+- Feature info: `feature_id`, `feature_name`, `feature_category`, `plan_availability`, `feature_description`
+- Usage metrics: `total_events`, `total_usage_minutes`, `unique_users`, `last_used_date`, `adoption_status`
+
+**Benefits:**
+- No joins required for most queries
+- Perfect for SQL practice, BI tools, or spreadsheet analysis
+- Especially useful for analyzing AI feature adoption patterns
 
 ## Quick Start
 
@@ -108,6 +123,20 @@ unused = analyzer.get_underutilized_features("Mike's Crab Shack")
 # Generate comprehensive customer report
 report = analyzer.generate_customer_report("Joe's Supply Co")
 print(report)
+
+# NEW! AI Feature Analysis
+# Get AI feature adoption across all customers
+ai_adoption = analyzer.get_ai_feature_adoption()
+
+# See which AI features a customer is using
+acme_ai = analyzer.get_ai_features_by_customer("Acme Co")
+
+# Compare AI vs traditional feature usage
+ai_comparison = analyzer.compare_ai_vs_traditional_features()
+
+# Generate comprehensive AI adoption report
+ai_report = analyzer.get_ai_adoption_report()
+print(ai_report)
 ```
 
 ### Common Analysis Questions
@@ -144,6 +173,35 @@ analyzer.get_customer_activity_timeline("Acme Co")
 analyzer.get_customer_activity_timeline("Acme Co", "Dashboard")
 ```
 
+### AI Feature Questions
+
+**Q: How is AI feature adoption going?**
+```python
+analyzer.get_ai_feature_adoption()
+```
+
+**Q: Which AI features is Acme Co using?**
+```python
+analyzer.get_ai_features_by_customer("Acme Co")
+```
+
+**Q: How do AI features compare to traditional features?**
+```python
+analyzer.compare_ai_vs_traditional_features()
+```
+
+**Q: Show me the timeline of AI feature usage**
+```python
+analyzer.get_ai_feature_timeline()
+# Or for a specific customer:
+analyzer.get_ai_feature_timeline("Mike's Crab Shack")
+```
+
+**Q: Generate a comprehensive AI adoption report**
+```python
+print(analyzer.get_ai_adoption_report())
+```
+
 ## Key Insights
 
 ### Feature Adoption by Customer
@@ -151,20 +209,23 @@ analyzer.get_customer_activity_timeline("Acme Co", "Dashboard")
 **Acme Co (Enterprise):**
 - Heavy user of enterprise features (SSO, Custom Branding, Audit Logs)
 - Strong adoption of analytics features (Real-time Analytics, Custom Reports)
-- Most active with 11 different features used
-- Total: 31 events, 1,705 minutes of usage
+- **Leading AI adopter**: Using 4 AI features (AI Assistant, Predictive Analytics, AI-powered Search, Sentiment Analysis)
+- Most active with 15 different features used
+- Total: 40 events, 2,067 minutes of usage
 
 **Mike's Crab Shack (Professional):**
 - Focus on basic features and mobile access
 - Good adoption of collaboration features
 - Exploring integrations (Slack, third-party)
-- Total: 11 features, 37 events, 600 minutes
+- **AI adoption**: Using AI Assistant and AI-powered Search
+- Total: 13 features, 42 events, 650 minutes
 
 **Joe's Supply Co (Business):**
 - Heavy API and integration usage (webhooks, API access)
 - Strong technical team leveraging automation
 - Regular use of data export and scheduled reports
-- Total: 8 features, 33 events, 1,100 minutes
+- **AI adoption**: Using Smart Recommendations and Automated Insights
+- Total: 10 features, 39 events, 1,230 minutes
 
 ### Most Popular Features
 1. **Dashboard** - Used by all customers, 30 total events
@@ -172,6 +233,14 @@ analyzer.get_customer_activity_timeline("Acme Co", "Dashboard")
 3. **Custom Reports** - 9 events across Acme and Joe's
 4. **Email Notifications** - 4 events (Mike's Crab Shack)
 5. **Real-time Analytics** - 4 events (Acme Co exclusive)
+
+### AI Feature Adoption
+All three customers are actively adopting AI features:
+- **Acme Co**: 9 AI events, 362 minutes (Predictive Analytics is most used)
+- **Mike's Crab Shack**: 5 AI events, 50 minutes (Exploring AI Assistant)
+- **Joe's Supply Co**: 6 AI events, 130 minutes (Focus on recommendations and insights)
+- **Most Popular AI Feature**: AI Assistant (8 total events across customers)
+- **Total AI Usage**: 20 events, 542 minutes across all customers
 
 ## Use Cases
 
@@ -194,18 +263,22 @@ customers.csv
     +-- usage_events.csv -- (feature_id) -- features.csv
     |
     +-- usage_summary.csv -- (feature_id) -- features.csv
+    |
+    +-- flattened_usage_data.csv (denormalized - all data combined)
 ```
 
 ## Data Generation Notes
 
-- Events are distributed across October 1-16, 2024
+- Events are distributed across October 1-21, 2024
 - Usage patterns reflect realistic SaaS behavior:
-  - Enterprise customers use more advanced features
+  - Enterprise customers use more advanced features (including AI)
   - Smaller customers focus on core features
   - Technical customers leverage integrations
   - All customers use the dashboard regularly
+  - **All customers are adopting AI features at different rates**
 - Session durations vary by feature complexity
 - Multiple users per organization show team adoption
+- AI features show increasing adoption over time
 
 ## Requirements
 
@@ -230,6 +303,8 @@ This dataset can be extended with:
 ## Questions?
 
 This dataset is designed to answer questions like:
+
+**General Feature Questions:**
 - Which features are most popular across all customers?
 - What is each customer's feature adoption rate?
 - Are customers using features appropriate for their plan tier?
@@ -238,4 +313,13 @@ This dataset is designed to answer questions like:
 - Which customers might be good candidates for upselling?
 - What features are underutilized and might need better documentation?
 
-Run `python query_usage.py` to see example analyses!
+**AI-Specific Questions:**
+- How is AI feature adoption going across all customers?
+- Which customers are leading in AI adoption?
+- What AI features are most popular?
+- How does AI usage compare to traditional feature usage?
+- Which customers should we target for AI feature upsells?
+- Are customers in specific industries more likely to adopt AI?
+- What's the engagement level with AI features vs other categories?
+
+Run `python query_usage.py` to see example analyses including comprehensive AI adoption reports!

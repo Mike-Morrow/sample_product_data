@@ -1,0 +1,38 @@
+customer_id,customer_name,industry,plan_tier,signup_date,monthly_active_users,contract_value,feature_id,feature_name,feature_category,plan_availability,feature_description,total_events,total_usage_minutes,unique_users,last_used_date,adoption_status
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F001,Dashboard,Analytics,All,Main analytics dashboard,10,505,2,2024-10-16,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F002,Custom Reports,Analytics,Professional+,Create and save custom reports,6,250,2,2024-10-16,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F003,Data Export,Analytics,Business+,Export data to CSV/Excel,4,75,2,2024-10-13,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F004,Real-time Analytics,Analytics,Enterprise,Live data streaming and analytics,4,420,2,2024-10-15,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F005,User Management,Administration,All,Add and manage team users,2,35,2,2024-10-08,Moderate
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F007,SSO Integration,Administration,Enterprise,Single sign-on integration,2,65,1,2024-10-12,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F008,Audit Logs,Administration,Enterprise,Track all system activities,3,75,2,2024-10-15,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F015,Custom Branding,Customization,Enterprise,White-label and custom branding,2,100,1,2024-10-10,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F016,Team Collaboration,Collaboration,Professional+,Share and collaborate on projects,3,140,2,2024-10-13,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F017,Comments & Annotations,Collaboration,Professional+,Add comments to reports and data,2,50,2,2024-10-09,Moderate
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F019,Scheduled Reports,Automation,Business+,Automatically generate and send reports,3,70,2,2024-10-14,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F021,AI Assistant,AI,Professional+,AI-powered chatbot for product help,2,35,2,2024-10-19,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F022,Predictive Analytics,AI,Enterprise,ML-based forecasting and predictions,3,225,2,2024-10-20,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F024,AI-powered Search,AI,Professional+,Natural language search across data,2,27,2,2024-10-20,Active
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000,F026,Sentiment Analysis,AI,Enterprise,AI analysis of customer feedback and text,2,75,2,2024-10-21,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F001,Dashboard,Analytics,All,Main analytics dashboard,12,255,3,2024-10-16,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F005,User Management,Administration,All,Add and manage team users,3,60,1,2024-10-14,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F006,Role-based Access,Administration,Professional+,Control user permissions by role,1,15,1,2024-10-04,Low
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F011,Third-party Integrations,Integration,Professional+,Connect with external tools,2,60,1,2024-10-10,Moderate
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F012,Slack Integration,Integration,All,Slack notifications and updates,3,15,1,2024-10-13,Moderate
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F013,Email Notifications,Communication,All,Automated email alerts,4,30,1,2024-10-16,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F014,In-app Notifications,Communication,All,In-app notification center,3,15,2,2024-10-12,Moderate
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F016,Team Collaboration,Collaboration,Professional+,Share and collaborate on projects,2,70,2,2024-10-14,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F017,Comments & Annotations,Collaboration,Professional+,Add comments to reports and data,1,15,1,2024-10-07,Low
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F018,Mobile App,Access,Professional+,iOS and Android mobile access,3,65,1,2024-10-15,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F021,AI Assistant,AI,Professional+,AI-powered chatbot for product help,3,32,3,2024-10-20,Active
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000,F024,AI-powered Search,AI,Professional+,Natural language search across data,2,18,1,2024-10-21,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F001,Dashboard,Analytics,All,Main analytics dashboard,8,275,2,2024-10-16,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F002,Custom Reports,Analytics,Professional+,Create and save custom reports,3,115,1,2024-10-15,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F003,Data Export,Analytics,Business+,Export data to CSV/Excel,4,60,2,2024-10-13,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F009,API Access,Integration,Business+,RESTful API access,7,355,1,2024-10-14,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F010,Webhooks,Integration,Business+,Event-driven webhooks,4,110,1,2024-10-16,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F011,Third-party Integrations,Integration,Professional+,Connect with external tools,2,105,1,2024-10-13,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F019,Scheduled Reports,Automation,Business+,Automatically generate and send reports,2,45,1,2024-10-12,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F020,Data Backup,Operations,Business+,Automated data backup and recovery,3,35,1,2024-10-15,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F023,Smart Recommendations,AI,Business+,AI-driven feature and action recommendations,3,60,2,2024-10-20,Active
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000,F025,Automated Insights,AI,Business+,Auto-generated insights from data patterns,3,70,2,2024-10-20,Active
