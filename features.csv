@@ -1,0 +1,21 @@
+feature_id,feature_name,category,plan_availability,description
+F001,Dashboard,Analytics,All,Main analytics dashboard
+F002,Custom Reports,Analytics,Professional+,Create and save custom reports
+F003,Data Export,Analytics,Business+,Export data to CSV/Excel
+F004,Real-time Analytics,Analytics,Enterprise,Live data streaming and analytics
+F005,User Management,Administration,All,Add and manage team users
+F006,Role-based Access,Administration,Professional+,Control user permissions by role
+F007,SSO Integration,Administration,Enterprise,Single sign-on integration
+F008,Audit Logs,Administration,Enterprise,Track all system activities
+F009,API Access,Integration,Business+,RESTful API access
+F010,Webhooks,Integration,Business+,Event-driven webhooks
+F011,Third-party Integrations,Integration,Professional+,Connect with external tools
+F012,Slack Integration,Integration,All,Slack notifications and updates
+F013,Email Notifications,Communication,All,Automated email alerts
+F014,In-app Notifications,Communication,All,In-app notification center
+F015,Custom Branding,Customization,Enterprise,White-label and custom branding
+F016,Team Collaboration,Collaboration,Professional+,Share and collaborate on projects
+F017,Comments & Annotations,Collaboration,Professional+,Add comments to reports and data
+F018,Mobile App,Access,Professional+,iOS and Android mobile access
+F019,Scheduled Reports,Automation,Business+,Automatically generate and send reports
+F020,Data Backup,Operations,Business+,Automated data backup and recovery

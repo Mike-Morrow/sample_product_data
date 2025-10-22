@@ -1,0 +1,4 @@
+customer_id,customer_name,industry,plan_tier,signup_date,monthly_active_users,contract_value
+CUST001,Acme Co,Manufacturing,Enterprise,2024-01-15,150,50000
+CUST002,Mike's Crab Shack,Food & Beverage,Professional,2024-03-20,25,5000
+CUST003,Joe's Supply Co,Wholesale Distribution,Business,2024-02-10,60,15000

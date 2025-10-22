@@ -1,0 +1,30 @@
+customer_id,customer_name,feature_id,feature_name,total_events,total_usage_minutes,unique_users,last_used_date,adoption_status
+CUST001,Acme Co,F001,Dashboard,10,505,2,2024-10-16,Active
+CUST001,Acme Co,F002,Custom Reports,6,250,2,2024-10-16,Active
+CUST001,Acme Co,F003,Data Export,4,75,2,2024-10-13,Active
+CUST001,Acme Co,F004,Real-time Analytics,4,420,2,2024-10-15,Active
+CUST001,Acme Co,F005,User Management,2,35,2,2024-10-08,Moderate
+CUST001,Acme Co,F007,SSO Integration,2,65,1,2024-10-12,Active
+CUST001,Acme Co,F008,Audit Logs,3,75,2,2024-10-15,Active
+CUST001,Acme Co,F015,Custom Branding,2,100,1,2024-10-10,Active
+CUST001,Acme Co,F016,Team Collaboration,3,140,2,2024-10-13,Active
+CUST001,Acme Co,F017,Comments & Annotations,2,50,2,2024-10-09,Moderate
+CUST001,Acme Co,F019,Scheduled Reports,3,70,2,2024-10-14,Active
+CUST002,Mike's Crab Shack,F001,Dashboard,12,255,3,2024-10-16,Active
+CUST002,Mike's Crab Shack,F005,User Management,3,60,1,2024-10-14,Active
+CUST002,Mike's Crab Shack,F006,Role-based Access,1,15,1,2024-10-04,Low
+CUST002,Mike's Crab Shack,F011,Third-party Integrations,2,60,1,2024-10-10,Moderate
+CUST002,Mike's Crab Shack,F012,Slack Integration,3,15,1,2024-10-13,Moderate
+CUST002,Mike's Crab Shack,F013,Email Notifications,4,30,1,2024-10-16,Active
+CUST002,Mike's Crab Shack,F014,In-app Notifications,3,15,2,2024-10-12,Moderate
+CUST002,Mike's Crab Shack,F016,Team Collaboration,2,70,2,2024-10-14,Active
+CUST002,Mike's Crab Shack,F017,Comments & Annotations,1,15,1,2024-10-07,Low
+CUST002,Mike's Crab Shack,F018,Mobile App,3,65,1,2024-10-15,Active
+CUST003,Joe's Supply Co,F001,Dashboard,8,275,2,2024-10-16,Active
+CUST003,Joe's Supply Co,F002,Custom Reports,3,115,1,2024-10-15,Active
+CUST003,Joe's Supply Co,F003,Data Export,4,60,2,2024-10-13,Active
+CUST003,Joe's Supply Co,F009,API Access,7,355,1,2024-10-14,Active
+CUST003,Joe's Supply Co,F010,Webhooks,4,110,1,2024-10-16,Active
+CUST003,Joe's Supply Co,F011,Third-party Integrations,2,105,1,2024-10-13,Active
+CUST003,Joe's Supply Co,F019,Scheduled Reports,2,45,1,2024-10-12,Active
+CUST003,Joe's Supply Co,F020,Data Backup,3,35,1,2024-10-15,Active
